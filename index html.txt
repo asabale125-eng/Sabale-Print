@@ -1,0 +1,16 @@
+function makeBill(){document.getElementById('billOut').innerHTML=<h3 style="text-align:center">Sohale Cyber Cafe</h3><p>ग्राहक: ${document.getElementById('bName').value}<br>वस्तू: ${document.getElementById('bItem').value}<br><b>Total: ₹${document.getElementById('bAmt').value}</b></p>;}
+function makeQR(){let t=document.getElementById('qrText').value||'Sohale';let img=document.getElementById('qrImg');img.src=https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(t)};img.classList.remove('hide');}
+let sc=document.getElementById('signCanvas');let ctx=sc.getContext('2d');let drawing=false;
+sc.addEventListener('touchstart',()=>drawing=true);sc.addEventListener('touchmove',e=>{if(!drawing)return;let r=sc.getBoundingClientRect();ctx.fillRect(e.touches[0].clientX-r.left,e.touches[0].clientY-r.top,2,2);});sc.addEventListener('touchend',()=>drawing=false);
+sc.addEventListener('mousedown',()=>drawing=true);sc.addEventListener('mousemove',e=>{if(!drawing)return;let r=sc.getBoundingClientRect();ctx.fillRect(e.clientX-r.left,e.clientY-r.top,2,2);});sc.addEventListener('mouseup',()=>drawing=false);
+function clearSign(){ctx.clearRect(0,0,300,120);}
+
+// ---- COMMON ----
+function saveOrder(service,total,img){let o=JSON.parse(localStorage.getItem('orders')'[]');o.unshift({service:service,total:total,time:new Date().toLocaleTimeString('en-IN'),img:img''});localStorage.setItem('orders',JSON.stringify(o));}
+function loadOrders(){let o=JSON.parse(localStorage.getItem('orders')'[]');document.getElementById('cnt').innerText=o.length;document.getElementById('earn').innerText='₹'+o.reduce((s,x)=>s+parseInt(x.total0),0);document.getElementById('orders').innerHTML=o.map((x,i)=><div class="card"><b>${x.service}</b> <span class="badge">₹${x.total}</span><br><span class="small">${x.time}</span>${x.img?<img src="${x.img}">:''}<button class="btn btn2" style="margin-top:8px" onclick="alert('Printing... 🖨️')">🖨️ PRINT करा</button><button class="btn" style="margin-top:8px;background:#dc2626" onclick="delOrder(${i})">Delete करा</button></div>).join('')||'<div class="card">अजून ऑर्डर नाही.</div>';}
+function delOrder(i){let o=JSON.parse(localStorage.getItem('orders')||'[]');o.splice(i,1);localStorage.setItem('orders',JSON.stringify(o));loadOrders();}
+function clearAll(){localStorage.removeItem('orders');loadOrders();}
+calcQR();calcCyber();
+</script>
+</body>
+</html>
